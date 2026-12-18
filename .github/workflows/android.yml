@@ -24,6 +24,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: false
+
       - name: Aceitar licencas Android
         run: yes | sdkmanager --licenses
 
@@ -32,6 +37,9 @@ jobs:
           sdkmanager "platform-tools"
           sdkmanager "platforms;android-36"
           sdkmanager "build-tools;36.0.0"
+
+      - name: Aceitar licencas dos pacotes
+        run: yes | sdkmanager --licenses
 
       - name: Dar permissao ao Gradle
         run: chmod +x gradlew
